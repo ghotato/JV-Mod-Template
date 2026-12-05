@@ -119,14 +119,37 @@ def pack(mod_dir, out_pck):
     return len(entries)
 
 
+def fetch_source(game_dir, gdre):
+    """recover the game's scripts from YOUR OWN install into gamesource/ —
+    one command, no reverse-engineering: everything is plain .gd there"""
+    pck = os.path.join(game_dir, "volleyball.pck")
+    if not os.path.isfile(pck):
+        sys.exit("no volleyball.pck in %s — pass your just volleyball folder" % game_dir)
+    here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    out = os.path.join(here, "gamesource")
+    r = subprocess.run([gdre, "--headless", "--recover=" + pck, "--scripts-only",
+                       "--key=" + KEY.hex(), "--output=" + out],
+                      capture_output=True, text=True)
+    if r.returncode != 0:
+        sys.exit("source recovery failed:\n" + (r.stdout + r.stderr)[-2000:])
+    print("recovered game scripts to %s — browse them, copy what your mod" % out)
+    print("changes into mod/game/ at the same path")
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--gdre", default=None, help="path to gdre_tools for compiling .gd sources")
+    ap.add_argument("--gdre", default="gdre_tools",
+                    help="path to gdre_tools (compiles sources, recovers game scripts)")
     ap.add_argument("--mod", default=None, help="mod source dir (default: ./mod)")
     ap.add_argument("--out", default=None, help="output pck (default: ./<id>.pck)")
+    ap.add_argument("--fetch-source", default=None, metavar="GAME_DIR",
+                    help="recover the game's scripts from your own install into gamesource/")
     a = ap.parse_args()
     here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     mod_dir = a.mod or os.path.join(here, "mod")
+    if a.fetch_source:
+        fetch_source(a.fetch_source, a.gdre)
+        return
     if a.gdre:
         compile_sources(mod_dir, a.gdre)
     cfg = read_cfg(mod_dir)

@@ -32,10 +32,17 @@ mod/
 
 ## writing the mod
 
-1. browse the [recovered game source](https://github.com/ghotato/JV-Game-Source)
-   — all 175 scripts, plain readable GDScript. no reverse-engineering needed;
-   find what you want to change (or write new scripts your code loads).
-2. copy only the files your mod changes into `mod/game/`, keeping their paths.
+1. recover the game's scripts from **your own install** — one command, fully
+   automatic (needs [GDRE tools](https://github.com/bruvzg/gdsdecomp)):
+
+   ```
+   python3 tools/build.py --gdre /path/to/gdre_tools --fetch-source "C:\...\Just Volleyball"
+   ```
+
+   that puts every game script, plain readable GDScript, into `gamesource/`.
+   no reverse-engineering — it's all there to browse.
+2. copy only the files your mod changes from `gamesource/` into `mod/game/`,
+   keeping their paths.
 3. keep mods small: **if two mods ship the same file, the alphabetically-last
    one wins** for that file. avoid touching files other mods commonly change
    (`net.gd`, `menu.gd`) when you can.
@@ -93,3 +100,8 @@ initials on a colored tile.
   the game itself uses, and every mod pck needs it.
 - your mod replaces game files at runtime. don't touch saves, don't touch
   vanilla lobbies, and remember: use at your own risk.
+
+## notes
+
+- `gamesource/` is recovered from your own copy of the game and stays on your
+  machine — don't commit it with your mod.
