@@ -77,27 +77,22 @@ in a modded lobby needs the same mods, and your `tag` shows on the lobby row.
 
 ## submitting to the catalog
 
-when it works, open a pull request against
-[ghotato/JV-Catalog](https://github.com/ghotato/JV-Catalog) that adds:
+when it works, [open the mods folder](https://github.com/ghotato/JV-Catalog/upload/main/mods)
+in your browser and drag in all of:
 
-1. your compiled `<id>.pck` into `mods/`, the exact bytes every player
-   will download, committed in the same PR so they can be reviewed and can
-   never be swapped afterward
-2. an optional `<id>.png` card icon into `icons/`
-3. one entry in `catalog.json`:
+1. your compiled `<id>.pck`, the exact bytes every player will download
+2. your `<id>.json`, the manager's listing for the mod:
 
-```json
-{
-  "id": "your-mod-id",
-  "kind": "addon",
-  "name": "Your Mod",
-  "version": "1.0.0",
-  "author": "your-name",
-  "description": "one line on what it does",
-  "url": "https://.../your-mod-id.pck",
-  "icon": "https://.../icon.png"
-}
-```
+   ```json
+   {"kind": "addon", "name": "Your Mod", "version": "1.0.0",
+    "author": "your-name", "description": "one line on what it does"}
+   ```
+
+3. an optional `<id>.png` card icon
+
+one drag, one propose click, and the pck, icon and entry arrive together for
+review, so they can never be swapped afterward. no git needed.
+
 
 once merged, every JV+ manager lists your mod with a toggle, and your
 `tag` shows on lobbies for players who don't even have it. mods are never
