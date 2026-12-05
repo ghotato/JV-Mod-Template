@@ -90,6 +90,12 @@ once merged, every JV+ manager lists your mod with a toggle, and your
 `tag` shows on lobbies for players who don't even have it. mods are never
 downloaded from anywhere but this repo.
 
+the `<id>.json` written into your submit folder is `{"kind": "addon",
+"name": ..., "version": ..., "author": ..., "description": ...}`.
+`kind` is `"addon"` for a normal mod; `"jvplus"` marks the boot pack
+itself, which the manager fetches on its own, so leave it as the build
+wrote it.
+
 `icon` is optional (a square png); without it the manager shows your mod's
 initials on a colored tile.
 
