@@ -158,6 +158,19 @@ def main():
     print("built %s (%d files, %d bytes)" % (out_pck, n, os.path.getsize(out_pck)))
     print("drop it into the game's mods folder to install, or submit it to the catalog")
 
+    # also emit a submit/<id>/ folder, drag it onto the catalog upload page
+    sub = os.path.join(here, "submit", cfg["id"])
+    os.makedirs(sub, exist_ok=True)
+    shutil.copy(out_pck, os.path.join(sub, cfg["id"] + ".pck"))
+    json.dump({"kind": "addon", "name": cfg.get("name", cfg["id"]),
+              "version": cfg.get("version", "1.0.0"),
+              "author": cfg.get("author", ""), "description": cfg.get("description", "")},
+             open(os.path.join(sub, cfg["id"] + ".json"), "w"), indent=2)
+    icon = os.path.join(mod_dir, "icon.png")
+    if os.path.isfile(icon):
+        shutil.copy(icon, os.path.join(sub, cfg["id"] + ".png"))
+    print("submit folder: %s, drag it into the catalog's mods folder on github" % sub)
+
 
 if __name__ == "__main__":
     main()
