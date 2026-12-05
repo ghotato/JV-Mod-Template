@@ -76,7 +76,7 @@ def read_cfg(mod_dir):
             bits = line.split("=", 1)
             if len(bits) == 2:
                 cfg[bits[0].strip()] = bits[1].strip()
-    for req in ("id", "name", "tag"):
+    for req in ("id", "name"):
         if req not in cfg:
             sys.exit("cfg missing required '%s'" % req)
     return cfg

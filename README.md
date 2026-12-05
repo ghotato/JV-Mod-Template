@@ -21,11 +21,13 @@ mod/
     ...your compiled scripts (.gdc + .gd.remap)
 ```
 
-- **`jvplus/<id>.cfg`** — three required lines:
+- **`jvplus/<id>.cfg`** — two required lines:
   - `id = your-mod-id` (lowercase, hyphens, must match the cfg filename)
   - `name = Your Mod` (shown in the manager)
-  - `tag = your mod` (the pill shown on modded lobbies you host)
-  - optional: `version`, `author`, `description`
+  - optional: `version`, `author`, `description`, and — only for mods that
+    change lobby play — `tag = your mod` (the pill shown on modded lobby
+    rows). cosmetic mods like outline colors should leave the tag out; without
+    it the mod simply never appears on lobby rows.
 - **`game/`** — your scripts at their real game paths, compiled. example:
   a mod that changes ball physics ships `game/ball/ball.gdc` +
   `game/ball/ball.gd.remap`. anything you don't include stays vanilla.
