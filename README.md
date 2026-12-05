@@ -1,0 +1,95 @@
+# JV+ mod template
+
+a starter project for making a mod that runs in the JV+ mod manager for
+just volleyball. hit "use this template" to get your own copy, or fork it.
+
+## what a mod is
+
+a mod is one encrypted pck file that lives in the game's `mods` folder.
+presence = on: the JV+ boot pack loads every `mods/*.pck` at game start,
+after the untouched vanilla files, so whatever scripts the pck carries
+replace the game's versions while it runs. delete the pck and the game is
+exactly as shipped.
+
+inside, a mod is:
+
+```
+mod/
+  jvplus/
+    <id>.cfg        required — id, name, tag
+  game/
+    ...your compiled scripts (.gdc + .gd.remap)
+```
+
+- **`jvplus/<id>.cfg`** — three required lines:
+  - `id = your-mod-id` (lowercase, hyphens, must match the cfg filename)
+  - `name = Your Mod` (shown in the manager)
+  - `tag = your mod` (the pill shown on modded lobbies you host)
+  - optional: `version`, `author`, `description`
+- **`game/`** — your scripts at their real game paths, compiled. example:
+  a mod that changes ball physics ships `game/ball/ball.gdc` +
+  `game/ball/ball.gd.remap`. anything you don't include stays vanilla.
+
+## writing the mod
+
+1. get the game's scripts with [GDRE tools](https://github.com/bruvzg/gdsdecomp):
+   recover the game project, edit the `.gd` files you need (or write new ones
+   your scripts load).
+2. copy only the files your mod changes into `mod/game/`, keeping their paths.
+3. keep mods small: **if two mods ship the same file, the alphabetically-last
+   one wins** for that file. avoid touching files other mods commonly change
+   (`net.gd`, `menu.gd`) when you can.
+
+## building
+
+you need python 3 and (only if you keep `.gd` sources) GDRE tools:
+
+```
+python3 tools/build.py --gdre /path/to/gdre_tools
+```
+
+this compiles every `.gd` under `mod/game/` with the bytecode revision the
+game uses, then packs `mod/` into `<your-id>.pck`, encrypted and ready.
+
+already have compiled `.gdc` files? drop them (and their `.gd.remap`s) into
+`mod/game/` and run the build without `--gdre`.
+
+## testing
+
+drop `<your-id>.pck` into the game's mods folder and launch with mods from the
+JV+ manager. toggle it off by removing the file. test with friends: everyone
+in a modded lobby needs the same mods, and your `tag` shows on the lobby row.
+
+## submitting to the catalog
+
+when it works:
+
+1. host your pck anywhere stable (a github release of your own repo is fine).
+2. open a pull request against [ghotato/JV-Plus](https://github.com/ghotato/JV-Plus)
+   adding one entry to `catalog.json`:
+
+```json
+{
+  "id": "your-mod-id",
+  "kind": "addon",
+  "name": "Your Mod",
+  "version": "1.0.0",
+  "author": "your-name",
+  "description": "one line on what it does",
+  "url": "https://.../your-mod-id.pck",
+  "icon": "https://.../icon.png"
+}
+```
+
+3. once merged, every JV+ manager lists your mod with a toggle — and your
+   `tag` shows on lobbies for players who don't even have it.
+
+`icon` is optional (a square png); without it the manager shows your mod's
+initials on a colored tile.
+
+## the fine print
+
+- the game's pck encryption key ships in `tools/build.py` — it's the same key
+  the game itself uses, and every mod pck needs it.
+- your mod replaces game files at runtime. don't touch saves, don't touch
+  vanilla lobbies, and remember: use at your own risk.
