@@ -32,9 +32,9 @@ mod/
 
 ## writing the mod
 
-1. get the game's scripts with [GDRE tools](https://github.com/bruvzg/gdsdecomp):
-   recover the game project, edit the `.gd` files you need (or write new ones
-   your scripts load).
+1. browse the [recovered game source](https://github.com/ghotato/JV-Game-Source)
+   — all 175 scripts, plain readable GDScript. no reverse-engineering needed;
+   find what you want to change (or write new scripts your code loads).
 2. copy only the files your mod changes into `mod/game/`, keeping their paths.
 3. keep mods small: **if two mods ship the same file, the alphabetically-last
    one wins** for that file. avoid touching files other mods commonly change
