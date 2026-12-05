@@ -1,7 +1,13 @@
 # JV+ mod template
 
 a starter project for making a mod that runs in the JV+ mod manager for
-just volleyball. hit "use this template" to get your own copy, or fork it.
+just volleyball.
+
+to get your copy: hit the green **use this template** button at the top of
+[this repo](https://github.com/ghotato/JV-Mod-Template). it copies the whole
+project, the `mod/` folder and the `tools/` build script, into a new repo of
+yours. no other download needed. (you can also fork it, or grab the zip
+from the code button, if you prefer.)
 
 ## what a mod is
 
