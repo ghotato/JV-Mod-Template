@@ -72,12 +72,13 @@ in a modded lobby needs the same mods, and your `tag` shows on the lobby row.
 ## submitting to the catalog
 
 when it works, open a pull request against
-[ghotato/JV-Catalog](https://github.com/ghotato/JV-Catalog) that adds **two things**:
+[ghotato/JV-Catalog](https://github.com/ghotato/JV-Catalog) that adds:
 
-1. your compiled `<id>.pck` into the JV-Catalog repo's `mods/` folder, the exact bytes
-   every player will download, committed in the same PR so it can be reviewed
-   and can never be swapped afterward
-2. one entry in `catalog.json`:
+1. your compiled `<id>.pck` into `mods/`, the exact bytes every player
+   will download, committed in the same PR so they can be reviewed and can
+   never be swapped afterward
+2. an optional `<id>.png` card icon into `icons/`
+3. one entry in `catalog.json`:
 
 ```json
 {
