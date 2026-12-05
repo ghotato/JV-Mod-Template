@@ -10,7 +10,7 @@ usage:  python3 tools/build.py [--gdre /path/to/gdre_tools]
 """
 import argparse, ctypes, hashlib, os, shutil, struct, subprocess, sys, tempfile
 
-# the game's pck encryption key — same one every JV+ pack uses
+# the game's pck encryption key, same one every JV+ pack uses
 KEY = bytes.fromhex("a70ce17f5acc28c5b241f1b901ddc07fbb9d2679d9cda21c31865127914e25c6")
 BYTECODE = "4.5.0"  # matches the stock game's scripts
 
@@ -120,11 +120,11 @@ def pack(mod_dir, out_pck):
 
 
 def fetch_source(game_dir, gdre):
-    """recover the game's scripts from YOUR OWN install into gamesource/ —
+    """recover the game's scripts from YOUR OWN install into gamesource/,
     one command, no reverse-engineering: everything is plain .gd there"""
     pck = os.path.join(game_dir, "volleyball.pck")
     if not os.path.isfile(pck):
-        sys.exit("no volleyball.pck in %s — pass your just volleyball folder" % game_dir)
+        sys.exit("no volleyball.pck in %s, pass your just volleyball folder" % game_dir)
     here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     out = os.path.join(here, "gamesource")
     r = subprocess.run([gdre, "--headless", "--recover=" + pck, "--scripts-only",
@@ -132,7 +132,7 @@ def fetch_source(game_dir, gdre):
                       capture_output=True, text=True)
     if r.returncode != 0:
         sys.exit("source recovery failed:\n" + (r.stdout + r.stderr)[-2000:])
-    print("recovered game scripts to %s — browse them, copy what your mod" % out)
+    print("recovered game scripts to %s, browse them, copy what your mod" % out)
     print("changes into mod/game/ at the same path")
 
 
