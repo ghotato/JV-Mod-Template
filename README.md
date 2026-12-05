@@ -71,11 +71,13 @@ in a modded lobby needs the same mods, and your `tag` shows on the lobby row.
 
 ## submitting to the catalog
 
-when it works:
+when it works, open a pull request against
+[ghotato/JV-Plus](https://github.com/ghotato/JV-Plus) that adds **two things**:
 
-1. host your pck anywhere stable (a github release of your own repo is fine).
-2. open a pull request against [ghotato/JV-Plus](https://github.com/ghotato/JV-Plus)
-   adding one entry to `catalog.json`:
+1. your compiled `<id>.pck` into the repo's `mods/` folder — the exact bytes
+   every player will download, committed in the same PR so it can be reviewed
+   and can never be swapped afterward
+2. one entry in `catalog.json`:
 
 ```json
 {
@@ -90,8 +92,9 @@ when it works:
 }
 ```
 
-3. once merged, every JV+ manager lists your mod with a toggle — and your
-   `tag` shows on lobbies for players who don't even have it.
+once merged, every JV+ manager lists your mod with a toggle — and your
+`tag` shows on lobbies for players who don't even have it. mods are never
+downloaded from anywhere but this repo.
 
 `icon` is optional (a square png); without it the manager shows your mod's
 initials on a colored tile.
