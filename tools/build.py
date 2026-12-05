@@ -8,7 +8,7 @@ usage:  python3 tools/build.py [--gdre /path/to/gdre_tools]
 2. packs everything under mod/ into an encrypted <id>.pck, ready to drop
    into the game's mods folder
 """
-import argparse, ctypes, hashlib, os, shutil, struct, subprocess, sys, tempfile
+import argparse, ctypes, hashlib, json, os, shutil, struct, subprocess, sys, tempfile
 
 # the game's pck encryption key, same one every JV+ pack uses
 KEY = bytes.fromhex("a70ce17f5acc28c5b241f1b901ddc07fbb9d2679d9cda21c31865127914e25c6")
@@ -83,6 +83,17 @@ def read_cfg(mod_dir):
 
 
 def pack(mod_dir, out_pck):
+    # the shipped cfg must be named jvplus/<id>.cfg whatever the template file
+    # was called, the loader reads tags from that exact path
+    cfg_id = read_cfg(mod_dir)["id"]
+    src_cfg = None
+    for f in os.listdir(os.path.join(mod_dir, "jvplus")):
+        if f.endswith(".cfg"):
+            src_cfg = os.path.join(mod_dir, "jvplus", f)
+            break
+    dst_cfg = os.path.join(mod_dir, "jvplus", cfg_id + ".cfg")
+    if src_cfg and os.path.basename(src_cfg) != os.path.basename(dst_cfg):
+        shutil.move(src_cfg, dst_cfg)
     entries = []
     out = bytearray()
     out += b"GDPC"
